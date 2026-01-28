@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Table</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+        }
+        h1 {
+            color: #2d3a4a;
+            text-align: center;
+            margin: 32px 0 24px 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        .table-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(44,62,80,0.08);
+            padding: 32px 18px 24px 18px;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: transparent;
+        }
+        thead th {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-weight: 700;
+            padding: 16px 10px;
+            border: none;
+            font-size: 1rem;
+            text-align: left;
+            letter-spacing: 0.5px;
+        }
+        tbody td {
+            padding: 16px 10px;
+            border-bottom: 1.5px solid #e3e8ee;
+            font-size: 1rem;
+            color: #2d3a4a;
+            vertical-align: middle;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr {
+            transition: background 0.18s;
+        }
+        tbody tr:hover {
+            background: #f3f6fa;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+        }
+        .id {
+            width: 60px;
+            text-align: center;
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.05rem;
+        }
+        .price {
+            width: 100px;
+            text-align: right;
+            font-weight: 700;
+            color: #27ae60;
+            font-size: 1.1rem;
+        }
+        .category {
+            width: 120px;
+        }
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: #5a67d8;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 16px;
+            border: 1.5px solid #b2b7ff;
+            margin-right: 2px;
+        }
+        .desc {
+            color: #546e7a;
+            line-height: 1.5;
+            max-width: 320px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .img-cell {
+            text-align: center;
+        }
+        .img-cell img {
+            width: 90px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+            transition: transform 0.18s;
+            background: #f5f6fa;
+        }
+        .img-cell img:hover {
+            transform: scale(1.13);
+        }
+        @media (max-width: 900px) {
+            .table-wrap { padding: 10px; }
+            table, thead th, tbody td { font-size: 0.92rem; }
+            .desc { max-width: 180px; }
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.2rem; }
+            .table-wrap { padding: 2px; }
+            table, thead th, tbody td { font-size: 0.8rem; }
+            .desc { max-width: 90px; }
+        }
+    </style>
+    <!-- Load dữ liệu sản phẩm -->
+    <script src="Products.js"></script>
+</head>
+<body>
+    <h1>📦 Products Catalog</h1>
+    <div class="table-wrap">
+      <table id="productsTable">
+          <thead>
+              <tr>
+                  <th class="id">ID</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th class="category">Category</th>
+                  <th class="price">Price</th>
+                  <th>Image</th>
+              </tr>
+          </thead>
+          <tbody id="tableBody">
+          </tbody>
+      </table>
+    </div>
+
+    <script>
+        // Hiển thị sản phẩm ra bảng
+        const tableBody = document.getElementById('tableBody');
+        
+        // Duyệt mảng products (được khai báo trong Products.js)
+        products.forEach(product => {
+            const row = document.createElement('tr');
+            let imageUrl = product.images && product.images.length > 0 ? product.images[0] : null;
+            if (!imageUrl) {
+                imageUrl = 'https://via.placeholder.com/90x60?text=No+Image';
+            }
+            const fallbackUrl = 'https://via.placeholder.com/90x60?text=No+Image';
+            row.innerHTML = `
+                <td class="id">${product.id}</td>
+                <td><strong>${product.title}</strong></td>
+                <td class="desc">${product.description}</td>
+                <td class="category"><span class="category-badge">${product.category.name}</span></td>
+                <td class="price">$${product.price}</td>
+                <td class="img-cell">
+                    <img 
+                        src="${imageUrl}" 
+                        alt="${product.title}" 
+                        onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                    >
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        console.log('Total Products:', products.length);
+    </script>
+</body>
+</html>
